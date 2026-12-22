@@ -6,7 +6,7 @@
     <title>Top of Youtuber｜20年間で登録者1億人越えを目指せ！</title>
     <meta name="description" content="20年間（全120期）で登録者1億人越えを目指すYouTuber経営シミュレーション。16ジャンル×各100企画（計1,600種）をダウンロード不要・無料でブラウザ即プレイ！1分AI観戦＆SNS結果シェア対応。">
     <meta name="theme-color" content="#0f0f0f">
-    <script type="text/javascript" nonce="17826994678a47bda6d8c52eb19" src="//local.adguard.org?ts=1797945024239&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA2YTJlNGRlN2JhNzlkYTNiMDAwNjYzMzk3YjE3M2JhNTAxNTY4ZjZlNDkyODgyMjcSCxIHELz0xerYGxgB%26filename%3Dindex.html%26opi%3D103135050%26authuser%3D4&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=0&amp;rji=0&amp;sbe=1&amp;stealth=0"></script><script type="text/javascript" nonce="17826994678a47bda6d8c52eb19" src="//local.adguard.org?ts=1797945024239&amp;name=AdGuard%20Assistant&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20ATiDj1XajtDAKTFZwtsk--RKfApFxlZX4gctrsfQQQKM.1LfZpaOh_isZbiW3U9e15w&amp;type=user-script"></script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff0033'/%3E%3Cpolygon points='26,18 26,46 48,32' fill='%23ffffff'/%3E%3C/svg%3E">
+    <script type="text/javascript" nonce="17826994678a47bda6d8c52eb19" src="//local.adguard.org?ts=1797945024239&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAyNzAxZmJhNWQ3NTAzMGFmMDAwNjYzMzliYTM5OGZjZDAxNTY4NjJlYmEyMjRkMWYSCxIHELz0xerYGxgB%26filename%3Dindex.html%26opi%3D103135050%26authuser%3D4&amp;app=msedge.exe&amp;css=3&amp;js=1&amp;rel=0&amp;rji=0&amp;sbe=1&amp;stealth=0"></script><script type="text/javascript" nonce="17826994678a47bda6d8c52eb19" src="//local.adguard.org?ts=1797945024239&amp;name=AdGuard%20Assistant&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20ATiDj1XajtDAKTFZwtsk--RKfApFxlZX4gctrsfQQQKM.1LfZpaOh_isZbiW3U9e15w&amp;type=user-script"></script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff0033'/%3E%3Cpolygon points='26,18 26,46 48,32' fill='%23ffffff'/%3E%3C/svg%3E">
     <!-- OGP / SNSシェアカード設定（公開URLが異なる場合は下のURLを差し替えてください） -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Top of Youtuber">
@@ -5334,7 +5334,7 @@
                                             <span class="truncate">評価: <b class="${r.isClear ? 'text-yt-amber' : 'text-red-300'}">${r.rank}</b> ／ 代表作: <span class="text-gray-200">${r.topVideoTitle}</span> (${formatNum(r.topVideoViews)})</span>
                                             <div class="flex items-center gap-1.5 shrink-0">
                                                 <span>投稿${r.totalVideos}本 / バズ${r.buzzCount || 0}回</span>
-                                                <button onclick="window._shareToX('${r.id}')" class="px-2 py-0.5 rounded bg-black hover:bg-neutral-800 border border-gray-500 text-white font-bold transition" title="この記録をXでシェア">𝕏 シェア</button>
+                                                <a href="${escapeHtml(buildXIntentUrl(buildShareDataFromRecord(r)))}" target="_blank" rel="noopener noreferrer" onclick="window._onShareXClick()" class="inline-flex items-center px-2 py-0.5 rounded bg-black hover:bg-neutral-800 border border-gray-500 text-white font-bold transition no-underline" title="この記録をXでシェア">𝕏 シェア</a>
                                             </div>
                                         </div>
                                     </div>
@@ -5784,7 +5784,15 @@
             copyTextFallback(url).then(() => showToast('🔗 ゲームURLをコピーしました！'));
         };
 
+        function buildXIntentUrl(data) {
+            const shareUrl = buildShareUrl(data);
+            const fullText = formatShareText(data, shareUrl);
+            // Xの仕様変更で &url= パラメータが脱落するケースがあるため、text内にURLを直接組み込む
+            return `https://x.com/intent/post?text=${encodeURIComponent(fullText)}`;
+        }
+
         function buildEndingSharePanelHtml() {
+            const intentUrl = buildXIntentUrl(buildShareDataFromEnding());
             return `
                 <div class="bg-gradient-to-r from-neutral-900 via-yt-bg to-red-950/35 border border-gray-600/80 rounded-xl p-3 space-y-2">
                     <div class="flex items-center justify-between flex-wrap gap-1.5">
@@ -5794,39 +5802,20 @@
                         </span>
                         <span class="text-[10px] text-yt-sub">※URLを開いた人も同じジャンル＆目標で即プレイ可能</span>
                     </div>
-                    <button onclick="window._shareToX()" class="w-full bg-black hover:bg-neutral-800 border border-gray-400 text-white py-2.5 px-4 rounded-xl text-xs sm:text-sm font-black shadow-lg transition flex items-center justify-center gap-2">
+                    <a href="${escapeHtml(intentUrl)}" target="_blank" rel="noopener noreferrer" onclick="window._onShareXClick()" class="w-full bg-black hover:bg-neutral-800 border border-gray-400 text-white py-2.5 px-4 rounded-xl text-xs sm:text-sm font-black shadow-lg transition flex items-center justify-center gap-2 no-underline">
                         <span class="text-base leading-none">𝕏</span>
                         <span>結果＆URLを𝕏でシェアする</span>
-                    </button>
+                    </a>
                     <p class="text-[10px] text-yt-sub text-center leading-relaxed">
-                        結果テキストと挑戦URLを𝕏の投稿欄へ自動入力します（公開後はURLからサムネイルカードも自動表示されます）。
+                        別ページ（または𝕏アプリ）で投稿欄を開き、結果テキストと挑戦URLを自動入力します。
                     </p>
                 </div>
             `;
         }
 
-        window._shareToX = (recordId = null) => {
+        window._onShareXClick = () => {
             sound.se('click');
-            let data = null;
-            if (recordId) {
-                const found = loadCareerRecords().find(r => r.id === recordId);
-                if (!found) { showToast('記録が見つかりませんでした'); return; }
-                data = buildShareDataFromRecord(found);
-            } else {
-                data = buildShareDataFromEnding();
-            }
-
-            const shareUrl = buildShareUrl(data);
-            const fullText = formatShareText(data, shareUrl);
-            // Xの仕様変更で &url= パラメータが脱落するケースがあるため、text内にURLを直接組み込んで確実に自動入力する
-            const intentUrl = `https://x.com/intent/post?text=${encodeURIComponent(fullText)}`;
-            const win = window.open(intentUrl, '_blank', 'noopener,noreferrer');
-            if (win) {
-                showToast('𝕏の投稿画面を開きました（結果＆URLを自動入力済み）');
-            } else {
-                // ポップアップがブロックされた場合は同タブ遷移にフォールバック
-                window.location.href = intentUrl;
-            }
+            showToast('𝕏の投稿画面を開きました！');
         };
 
         // ---------- 14. 1分AI観戦モード用 戦略・意思決定ヘルパー ----------
